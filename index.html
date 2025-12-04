@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AGCASS Website</title>
+
+  <style>
+    body { 
+      margin:0; 
+      font-family: Arial, sans-serif; 
+    }
+
+    /* Header Title */
+    .site-header {
+      background-color: #ffffff;
+      color: #0B6E4F;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 50px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+	.site-header .sub-title {
+    font-size: 20px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin-top: 5px;
+    color: #555555; /* softer white shade */
+}
+
+    /* Navbar */
+    .navbar {
+      background-color: #0B6E4F;
+      display: flex;
+      align-items: center;
+      justify-content: center;  
+      padding: 0 10px;
+      overflow: visible;
+    }
+
+    .navbar a, .dropbtn {
+      color: #fff;
+      padding: 14px 20px;
+      text-decoration: none;
+      font-size: 16px;
+      display: block;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+    }
+
+    .navbar a:hover, .dropdown:hover .dropbtn {
+      background-color: #006bb3;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 200px;
+      background: #fff;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+
+    .dropdown-content a {
+      padding: 12px 16px;
+      color: #000;
+      text-decoration: none;
+      display: block;
+    }
+
+    .dropdown-content a:hover {
+      background: #f0f0f0;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: center;
+      }
+      .dropdown-content {
+        position: static;
+        box-shadow: none;
+      }
+    }
+	/* Quick Link Cards */
+.quick-links {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.quick-links h2 {
+  color: #0B6E4F;
+  margin-bottom: 25px;
+  font-size: 28px;
+}
+
+.card-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.qcard {
+  width: 250px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #333;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+  text-align: left;
+}
+
+.qcard h3 {
+  color: #0B6E4F;
+  margin: 0 0 8px;
+}
+
+.qcard p {
+  margin: 0;
+  color: #777;
+}
+
+.qcard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+}
+
+/* Footer */
+.footer {
+  background: #0B6E4F;
+  color: #ffffff;
+  padding: 40px 20px 0;
+  margin-top: 40px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.footer-section h4 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.footer-section p, 
+.footer-section a {
+  color: #e2f2ea;
+  font-size: 14px;
+  margin: 4px 0;
+  text-decoration: none;
+}
+
+.footer-section a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  margin-top: 25px;
+  text-align: center;
+  padding: 15px 0;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  font-size: 14px;
+}
+  </style>
+</head>
+<body>
+
+  <!-- Website Title Header -->
+  <div class="site-header">
+      AGCASS
+	  <div class="sub-title">Agricultural Graduates Consultancy and Service Society</div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="#">About</a>
+
+    <div class="dropdown">
+      <button class="dropbtn">Academic Activities ▾</button>
+      <div class="dropdown-content">
+        <a href="#">DAESI</a>
+        <a href="#">Field Demonstrations</a>
+        <a href="#">RAWE</a>
+		<a href="#">Exposure Visit</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="dropbtn">Farmers Update ▾</button>
+      <div class="dropdown-content">
+        <a href="#">Nursery</a>
+        <a href="#">Parasite Breeding Station</a>
+        <a href="#">Agri. Implants/Machinery</a>
+		<a href="#">Training to Farmers</a>
+		<a href="#">Fertilizers</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="dropbtn">Support Institution ▾</button>
+      <div class="dropdown-content">
+        <a href="#">TN Govt. Agri.Department</a>
+        <a href="#">Agri Universities</a>
+        <a href="#">Services Available</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="dropbtn">Technical Information ▾</button>
+      <div class="dropdown-content">
+        <a href="#">Crop Techniques</a>
+        <a href="#">Fertilizer Guide</a>
+        <a href="#">Pest Management</a>
+      </div>
+    </div>
+
+    <a href="#">Contact Us</a>
+  </nav>
+<section class="quick-links">
+  <h2>Quick Links</h2>
+
+  <div class="card-container">
+    
+    <a href="about.html" class="qcard">
+      <h3>About AGCASS</h3>
+      <p>Know about our mission, team and objectives.</p>
+    </a>
+
+    <a href="academic.html" class="qcard">
+      <h3>Academic Activities</h3>
+      <p>Explore training programs, workshops and research.</p>
+    </a>
+
+    <a href="farmerupdate.html" class="qcard">
+      <h3>Farmers Update</h3>
+      <p>Crop advisory, alerts and latest schemes.</p>
+    </a>
+
+    <a href="contact.html" class="qcard">
+      <h3>Contact Us</h3>
+      <p>Reach us for queries, support or information.</p>
+    </a>
+
+  </div>
+</section>
+</body>
+<footer class="footer">
+  <div class="footer-inner">
+
+    <div class="footer-section">
+      <h4>AGCASS</h4>
+      <p>Agricultural Graduates Consultancy and Service Society</p>
+    </div>
+
+
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p>Email: agcasserode@gmail.com</p>
+      <p>Phone: +91 XXXXX XXXXX</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 AGCASS. All Rights Reserved.
+  </div>
+</footer>
+
+
+</html>

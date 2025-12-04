@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RAWE – AGCASS</title>
+
+  <style>
+    body { 
+      margin:0; 
+      font-family: Arial, sans-serif; 
+    }
+
+    /* Header Title (same as other pages) */
+    .site-header {
+      background-color: #ffffff;
+      color: #0B6E4F;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 50px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    .site-header .sub-title {
+      font-size: 20px;
+      font-weight: normal;
+      letter-spacing: 1px;
+      margin-top: 5px;
+      color: #555555;
+    }
+
+    /* Navbar (same as other pages) */
+    .navbar {
+      background-color: #0B6E4F;
+      display: flex;
+      align-items: center;
+      justify-content: center;  
+      padding: 0 10px;
+      overflow: visible;
+    }
+
+    .navbar a, .dropbtn {
+      color: #fff;
+      padding: 14px 20px;
+      text-decoration: none;
+      font-size: 16px;
+      display: block;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+    }
+
+    .navbar a:hover, .dropdown:hover .dropbtn {
+      background-color: #006bb3;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 220px;
+      background: #fff;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+
+    .dropdown-content a {
+      padding: 12px 16px;
+      color: #000;
+      text-decoration: none;
+      display: block;
+      font-size: 14px;
+    }
+
+    .dropdown-content a:hover {
+      background: #f0f0f0;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Mobile menu behaviour */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: center;
+      }
+      .dropdown-content {
+        position: static;
+        box-shadow: none;
+        width: 100%;
+      }
+    }
+
+    /* Footer (same as other pages) */
+    .footer {
+      background: #0B6E4F;
+      color: #ffffff;
+      padding: 40px 20px 0;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .footer-section h4 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .footer-section p, 
+    .footer-section a {
+      color: #e2f2ea;
+      font-size: 14px;
+      margin: 4px 0;
+      text-decoration: none;
+    }
+
+    .footer-section a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      margin-top: 25px;
+      text-align: center;
+      padding: 15px 0;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      font-size: 14px;
+    }
+
+    /* --------- RAWE PAGE ONLY --------- */
+
+    .rawe-wrapper {
+      max-width: 1100px;
+      margin: 30px auto 40px;
+      padding: 0 20px;
+    }
+
+    .rawe-hero {
+      background: #f5faf7;
+      border-radius: 10px;
+      padding: 25px 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      margin-bottom: 25px;
+    }
+
+    .rawe-tagline {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #0B6E4F;
+      margin-bottom: 5px;
+    }
+
+    .rawe-hero h1 {
+      margin: 5px 0 10px;
+      color: #0B6E4F;
+      font-size: 26px;
+    }
+
+    .rawe-hero p {
+      margin: 0 0 8px;
+      color: #555;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .rawe-highlight {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-left: 4px solid #0B6E4F;
+      background: #ffffff;
+      border-radius: 4px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .rawe-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1.4fr;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .rawe-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 18px 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+      font-size: 15px;
+      color: #444;
+    }
+
+    .rawe-pill {
+      display: inline-block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      background: #e2f2ea;
+      color: #0B6E4F;
+      margin-bottom: 5px;
+    }
+
+    .rawe-card h2,
+    .rawe-card h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      color: #0B6E4F;
+      font-size: 18px;
+    }
+
+    .rawe-card p {
+      margin: 0 0 8px;
+      line-height: 1.7;
+    }
+
+    .rawe-card ul {
+      padding-left: 18px;
+      margin: 5px 0 0;
+    }
+
+    .rawe-card ul li {
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      color: #0B6E4F;
+      margin: 10px 0 8px;
+    }
+
+    .note-text {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    /* Previous programmes table */
+    .program-table-wrapper {
+      margin-top: 10px;
+      overflow-x: auto;
+    }
+
+    table.rawe-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    table.rawe-table thead {
+      background: #0B6E4F;
+      color: #ffffff;
+    }
+
+    table.rawe-table th,
+    table.rawe-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e0e0e0;
+      text-align: left;
+    }
+
+    table.rawe-table th {
+      font-weight: 600;
+    }
+
+    table.rawe-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.rawe-table tbody tr:nth-child(even) {
+      background: #f7faf8;
+    }
+
+    /* --------- IMAGE SLIDER (CAROUSEL) --------- */
+
+    .slider-section {
+      margin-top: 30px;
+    }
+
+    .slider-container {
+      position: relative;
+      max-width: 900px;
+      margin: 10px auto 0;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      background: #000;
+    }
+
+    .slider-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slide {
+      min-width: 100%;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: #f9fafb;
+      background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .slider-btn:hover {
+      background: rgba(0,0,0,0.7);
+    }
+
+    .slider-btn.prev {
+      left: 10px;
+    }
+
+    .slider-btn.next {
+      right: 10px;
+    }
+
+    .slider-dots {
+      text-align: center;
+      padding: 8px 0 4px;
+    }
+
+    .slider-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      margin: 0 4px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      cursor: pointer;
+    }
+
+    .slider-dot.active {
+      background: #0B6E4F;
+    }
+
+    @media (max-width: 900px) {
+      .rawe-grid {
+        grid-template-columns: 1fr;
+      }
+      .slide img {
+        height: 260px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .rawe-wrapper {
+        padding: 0 15px;
+      }
+      .slide img {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Website Title Header -->
+  <div class="site-header">
+    AGCASS
+    <div class="sub-title">Agricultural Graduates Consultancy and Service Society</div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="about.html">About</a>
+
+    <div class="dropdown">
+      <button class="dropbtn">Academic Activities ▾</button>
+      <div class="dropdown-content">
+        <a href="daesi.html">DAESI</a>
+        <a href="field-demo.html">Field Demonstrations</a>
+        <a href="rawe.html">RAWE</a>
+        <a href="exposure.html">Exposure Visit</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="dropbtn">Farmers Update ▾</button>
+      <div class="dropdown-content">
+        <a href="#">Nursery</a>
+        <a href="#">Parasite Breeding Station</a>
+        <a href="#">Agri. Implants/Machinery</a>
+        <a href="#">Training to Farmers</a>
+        <a href="#">Fertilizers</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="dropbtn">Support Institution ▾</button>
+      <div class="dropdown-content">
+        <a href="#">TN Govt. Agri.Department</a>
+        <a href="#">Agri Universities</a>
+        <a href="#">Services Available</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="dropbtn">Technical Information ▾</button>
+      <div class="dropdown-content">
+        <a href="#">Crop Techniques</a>
+        <a href="#">Fertilizer Guide</a>
+        <a href="#">Pest Management</a>
+      </div>
+    </div>
+
+    <a href="contact.html">Contact Us</a>
+  </nav>
+
+  <!-- MAIN RAWE CONTENT -->
+  <main class="rawe-wrapper">
+
+    <!-- Hero / Intro -->
+    <section class="rawe-hero">
+      <div class="rawe-tagline">Academic Activities</div>
+      <h1>Rural Agricultural Work Experience (RAWE)</h1>
+      <p>
+        Rural Agricultural Work Experience (RAWE) is an important component of
+        the agricultural degree programme, aimed at providing students with
+        practical exposure to village situations, farming systems and extension
+        activities.
+      </p>
+      <p>
+        AGCASS supports agricultural colleges and universities in planning and
+        organising RAWE programmes by acting as a link between students,
+        farmers and field-level institutions.
+      </p>
+      <div class="rawe-highlight">
+        The emphasis is on learning-by-doing in real field conditions so that
+        students understand the realities, constraints and opportunities in
+        rural agriculture.
+      </div>
+    </section>
+
+    <!-- Objectives & Components -->
+    <section class="rawe-grid">
+      <article class="rawe-card">
+        <div class="rawe-pill">Objectives</div>
+        <h2>Objectives of RAWE</h2>
+        <ul>
+          <li>To expose students to rural life, farming systems and socio-economic conditions.</li>
+          <li>To enable students to understand the role of extension agencies at village level.</li>
+          <li>To develop skills in diagnosis of field problems and advisory services.</li>
+          <li>To enhance communication skills and confidence in dealing with farmers.</li>
+          <li>To familiarise students with planning and implementation of agricultural programmes.</li>
+        </ul>
+      </article>
+
+      <aside class="rawe-card">
+        <div class="rawe-pill">Major Components</div>
+        <h3>Key Learning Areas</h3>
+        <ul>
+          <li>Village attachment and household surveys.</li>
+          <li>Crop production and farm enterprise analysis.</li>
+          <li>Participation in extension programmes and farmer meetings.</li>
+          <li>Field demonstrations, method demonstrations and result demonstrations.</li>
+          <li>Interaction with line departments, banks and local institutions.</li>
+          <li>Preparation of village reports, case studies and extension literature.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- Methodology & Role of AGCASS -->
+    <section class="rawe-grid">
+      <article class="rawe-card">
+        <div class="rawe-pill">Approach</div>
+        <h2>RAWE Implementation Approach</h2>
+        <ul>
+          <li>Identification of suitable villages and panchayats in consultation with institutions.</li>
+          <li>Allocation of student groups to villages and host farmers.</li>
+          <li>Orientation on village study, survey tools and extension methods.</li>
+          <li>Regular field visits, monitoring and guidance by faculty and mentors.</li>
+          <li>Organisation of group activities, farmer meetings and demonstrations.</li>
+          <li>Documentation of learning, reports and presentations at the end of programme.</li>
+        </ul>
+      </article>
+
+      <aside class="rawe-card">
+        <div class="rawe-pill">Role of AGCASS</div>
+        <h3>Facilitation Support</h3>
+        <ul>
+          <li>Support in selection of villages, host farmers and contact points.</li>
+          <li>Coordination with local departments, banks and agencies for field activities.</li>
+          <li>Facilitating exposure to progressive farmers and successful models.</li>
+          <li>Providing resource persons for special sessions and field guidance.</li>
+          <li>Helping in compilation of experiences and success stories from RAWE villages.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- Previous RAWE programmes -->
+    <section>
+      <h2 class="section-title">RAWE Programmes Supported by AGCASS</h2>
+      <p class="note-text">
+        The table below is a template and can be updated with actual batch-wise
+        details of RAWE programmes where AGCASS has provided facilitation or
+        field support.
+      </p>
+
+      <div class="program-table-wrapper">
+        <table class="rawe-table">
+          <thead>
+            <tr>
+              <th>Year / Semester</th>
+              <th>Institution / College</th>
+              <th>Villages Covered</th>
+              <th>No. of Students</th>
+              <th>District</th>
+              <th>Remarks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2019–20</td>
+              <td>Example: XYZ Agricultural College</td>
+              <td>5</td>
+              <td>60</td>
+              <td>Erode</td>
+              <td>Village surveys, method demonstrations and farmer meetings organised.</td>
+            </tr>
+            <tr>
+              <td>2020–21</td>
+              <td>Example: ABC Agri Institute</td>
+              <td>4</td>
+              <td>48</td>
+              <td>Namakkal</td>
+              <td>Special focus on enterprise analysis and FPO interaction.</td>
+            </tr>
+            <tr>
+              <td>2021–22</td>
+              <td>Example: College of Agriculture</td>
+              <td>6</td>
+              <td>72</td>
+              <td>Coimbatore</td>
+              <td>Exposure to diversified farming systems and value addition units.</td>
+            </tr>
+            <tr>
+              <td>2022–23</td>
+              <td>Example: University Constituent College</td>
+              <td>5</td>
+              <td>65</td>
+              <td>Gobichettipalayam</td>
+              <td>Good student feedback and strong farmer participation.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- IMAGE SLIDER / CAROUSEL -->
+    <section class="slider-section">
+      <h2 class="section-title">RAWE Photo Gallery</h2>
+      <p class="note-text">
+        Photos capturing key moments from RAWE village attachments, farmer
+        interactions and field activities facilitated through AGCASS.
+      </p>
+
+      <div class="slider-container">
+        <div class="slider-track" id="raweSliderTrack">
+          <!-- Slide 1 -->
+          <div class="slide">
+            <img src="photos/rawe1.jpg" alt="RAWE photo 1">
+            <div class="slide-caption">Students interacting with farmers during village survey.</div>
+          </div>
+          <!-- Slide 2 -->
+          <div class="slide">
+            <img src="photos/rawe2.jpg" alt="RAWE photo 2">
+            <div class="slide-caption">On-field discussion on crop management practices.</div>
+          </div>
+          <!-- Slide 3 -->
+          <div class="slide">
+            <img src="photos/rawe3.jpg" alt="RAWE photo 3">
+            <div class="slide-caption">Student group facilitating a farmer meeting in the village.</div>
+          </div>
+          <!-- Slide 4 -->
+          <div class="slide">
+            <img src="photos/rawe4.jpg" alt="RAWE photo 4">
+            <div class="slide-caption">Interaction with local institutions and extension staff.</div>
+          </div>
+        </div>
+
+        <!-- Navigation buttons -->
+        <button class="slider-btn prev" id="rawePrevBtn">&#10094;</button>
+        <button class="slider-btn next" id="raweNextBtn">&#10095;</button>
+      </div>
+
+      <!-- Dots -->
+      <div class="slider-dots" id="raweSliderDots">
+        <!-- Dots created by JS -->
+      </div>
+    </section>
+
+    <!-- Collaboration note -->
+    <section style="margin-top: 25px;">
+      <h2 class="section-title">Collaboration for RAWE Programmes</h2>
+      <p class="note-text">
+        Agricultural colleges and universities interested in partnering with
+        AGCASS for planning and facilitating RAWE programmes may contact the
+        Society for detailed discussions on villages, logistics and field
+        support arrangements.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+
+      <div class="footer-section">
+        <h4>AGCASS</h4>
+        <p>Agricultural Graduates Consultancy and Service Society</p>
+      </div>
+
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <p>Email: agcasserode@gmail.com</p>
+        <p>Phone: +91 XXXXX XXXXX</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2025 AGCASS. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- Slider JS (RAWE instance) -->
+  <script>
+    (function () {
+      const track = document.getElementById('raweSliderTrack');
+      const slides = Array.from(track.children);
+      const prevBtn = document.getElementById('rawePrevBtn');
+      const nextBtn = document.getElementById('raweNextBtn');
+      const dotsContainer = document.getElementById('raweSliderDots');
+
+      let currentIndex = 0;
+
+      // Create dots
+      slides.forEach((_, index) => {
+        const dot = document.createElement('span');
+        dot.className = 'slider-dot' + (index === 0 ? ' active' : '');
+        dot.dataset.index = index;
+        dotsContainer.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsContainer.children);
+
+      function updateSlider() {
+        const offset = -currentIndex * 100;
+        track.style.transform = 'translateX(' + offset + '%)';
+
+        dots.forEach(dot => dot.classList.remove('active'));
+        dots[currentIndex].classList.add('active');
+      }
+
+      function showNext() {
+        currentIndex = (currentIndex + 1) % slides.length;
+        updateSlider();
+      }
+
+      function showPrev() {
+        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+        updateSlider();
+      }
+
+      nextBtn.addEventListener('click', showNext);
+      prevBtn.addEventListener('click', showPrev);
+
+      dots.forEach(dot => {
+        dot.addEventListener('click', function () {
+          currentIndex = parseInt(this.dataset.index, 10);
+          updateSlider();
+        });
+      });
+
+      // Auto-slide (comment out if not needed)
+      let autoSlide = setInterval(showNext, 4000);
+
+      track.addEventListener('mouseenter', () => clearInterval(autoSlide));
+      track.addEventListener('mouseleave', () => {
+        autoSlide = setInterval(showNext, 4000);
+      });
+    })();
+  </script>
+
+</body>
+</html>
